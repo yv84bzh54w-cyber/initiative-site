@@ -182,7 +182,7 @@ function FAQGroup({ items, startIndex }: { items: FAQItem[]; startIndex: number 
               ) : item.answerLayout === 'security' ? (
                 <>
                   <p>Calls for greater security often go hand in hand with attempts to justify frustrating, weakening or circumventing the Rule of Law. We advocate an open society in which the strong arm operates within and abides by the Rule of Law. This serves the interests of ordinary citizens. By acting within the law, these institutions protect both people’s security and the freedoms they enjoy in a rules-based society.</p>
-                  <p>The principles that constitute the Rule of Law are therefore also essential foundations of an open society. Current pressures in the Middle East and elsewhere to strengthen the coercive power of the state at the expense of the Rule of Law ultimately serve the agendas of state actors or political parties that regard an open society, and the exchange of different ideas inherent in it, as an obstacle.</p>
+                  <p>The principles that constitute the Rule of Law are therefore also essential foundations of an open society. Current pressures in the Middle East and elsewhere to strengthen the coercive power of the state at the expense of the Rule of Law ultimately serve the agendas of state actors or political parties that regard an open society - and the exchange of different ideas inherent in it - as an obstacle.</p>
                   <p>Where the Rule of Law prevails, people are more likely to reach for a pen than for a weapon.</p>
                 </>
               ) : item.answer}
