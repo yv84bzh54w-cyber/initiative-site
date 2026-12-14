@@ -42,18 +42,6 @@ const languageDocuments = [
     primary: false,
   },
   {
-    language: 'Hebrew',
-    file: null,
-    available: false,
-    primary: false,
-  },
-  {
-    language: 'Arabic',
-    file: null,
-    available: false,
-    primary: false,
-  },
-  {
     language: 'Russian',
     file: '/documents/Russian%20-%20Appeal%20to%20the%20UN%20RU.pdf',
     available: true,
@@ -69,6 +57,18 @@ const languageDocuments = [
     language: 'Farsi',
     file: '/documents/Farsi%20-%20Appeal%20to%20the%20UN.pdf',
     available: true,
+    primary: false,
+  },
+  {
+    language: 'Hebrew',
+    file: null,
+    available: false,
+    primary: false,
+  },
+  {
+    language: 'Arabic',
+    file: null,
+    available: false,
     primary: false,
   },
 ];
