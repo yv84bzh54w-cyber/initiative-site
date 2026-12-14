@@ -65,6 +65,12 @@ const languageDocuments = [
     available: true,
     primary: false,
   },
+  {
+    language: 'Farsi',
+    file: '/documents/Farsi%20-%20Appeal%20to%20the%20UN.pdf',
+    available: true,
+    primary: false,
+  },
 ];
 
 export default function Document() {
