@@ -48,6 +48,14 @@ const appealFaqs: FAQItem[] = [
     question: 'Where can journalists, organisations and members of the public find the full Appeal?',
     answer: 'The full Appeal can be found on the RuleofLawAppeal website. Information not available on the website may be requested by email at contact@ruleoflawappeal.org. Depending on the nature of the request and the information available to us, we may not be able to provide all requested material.'
   },
+  {
+    question: 'Is there an abstract or an extended abstract of the Appeal?',
+    answer: 'A brief abstract and an extended abstract, meaning a more detailed summary, are available in the Extended abstract section near the beginning of this website.'
+  },
+  {
+    question: 'Is there a synopsis of the Appeal?',
+    answer: `A comprehensive overview of the Appeal is included in the cover letter to the Secretary-General of the United Nations, dated 28 August 2026. The letter is not published on this website. Its synopsis states that the Appeal concerns allegations of genocide, war crimes, ethnic cleansing and systematic violations of international law by Israel, and the United Nations’ shared responsibility, having endorsed the State of Israel in 1949 and failed to take corrective action. It describes the displacement of Palestinians since 1948; wars and occupation affecting Gaza, East Jerusalem, the West Bank and parts of Lebanon and Syria; the humanitarian consequences following the Hamas attack of 7 October 2023; Israel’s compliance with the Rule of Law and international treaties; why alleged genocide and war crimes may disqualify a state, particularly one established in part through the United Nations; and the United Nations’ inability to intervene effectively.\n\nThe letter summarises the Appeal’s requests that the United Nations suspend Israel’s full membership and limit it to observer status; compel Israel to withdraw from occupied territories, including in accordance with UN Security Council Resolution 242, the International Court of Justice ruling of 19 July 2024 and UN General Assembly Resolution 194; act to ensure Israel respects the Rule of Law; reform the United Nations to protect its agencies and human rights, and enable the General Assembly to act promptly and collectively in cases of genocide and war crimes, if necessary circumventing the Security Council; and systematically involve women in meaningful decision-making.\n\nThe synopsis also describes the Appeal’s broader reflection on violence, abuse of power, freedom of expression, the international legal order, leadership and gender in conflicts. It advocates a peaceful society founded on mutual respect and dignity, human rights and the Rule of Law. Finally, it proposes that the United Nations mobilise the international community to encourage Israel to reform, including through measures involving trade, cultural exchange and international travel in response to alleged genocide, war crimes, human-rights violations and restrictions on civic freedoms.`
+  },
 ];
 
 const campaignFaqs: FAQItem[] = [
@@ -121,6 +129,10 @@ const principlesFaqs: FAQItem[] = [
   {
     question: 'Why should ordinary citizens call upon states to uphold the Rule of Law? They are not decision makers and if they call for upholding the Rule of Law, they create tensions with other citizens who hold different views.',
     answer: 'If ordinary citizens see massive injustice or see one’s own government turning a blind eye for economic, political or other reasons, it undermines trust in the Rule of Law. Tensions with other people in society are not avoided by not addressing the Rule of Law but by ensuring that it is acted upon.'
+  },
+  {
+    question: 'Isn’t people’s security best guaranteed by a strong arm: a combination of strong and visible security services, police forces and armed forces, or elements of these institutions?',
+    answer: 'Calls for greater security often go hand in hand with attempts to frustrate, weaken or circumvent the Rule of Law. We advocate an open society in which security institutions operate within and abide by the Rule of Law. This serves ordinary citizens’ interests: by acting within the law, these institutions protect both people’s security and their freedoms in a rules-based society. The principles that constitute the Rule of Law are essential foundations of an open society. Pressures in the Middle East and elsewhere to strengthen state coercive power at the expense of the Rule of Law ultimately serve state actors or political parties that regard an open society, and the exchange of different ideas inherent in it, as an obstacle. Where the Rule of Law prevails, people are more likely to reach for a pen than for a weapon.'
   },
 ];
 
