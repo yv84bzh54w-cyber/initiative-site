@@ -4,7 +4,8 @@ import { useState } from 'react';
 
 interface FAQItem {
   question: string;
-  answer: string;
+  answer?: string;
+  answerLayout?: 'synopsis';
 }
 
 const appealFaqs: FAQItem[] = [
@@ -54,7 +55,7 @@ const appealFaqs: FAQItem[] = [
   },
   {
     question: 'Is there a synopsis of the Appeal?',
-    answer: `A comprehensive overview of the Appeal is included in the cover letter to the Secretary-General of the United Nations, dated 28 August 2026. The letter is not published on this website. Its synopsis states that the Appeal concerns allegations of genocide, war crimes, ethnic cleansing and systematic violations of international law by Israel, and the United Nations’ shared responsibility, having endorsed the State of Israel in 1949 and failed to take corrective action. It describes the displacement of Palestinians since 1948; wars and occupation affecting Gaza, East Jerusalem, the West Bank and parts of Lebanon and Syria; the humanitarian consequences following the Hamas attack of 7 October 2023; Israel’s compliance with the Rule of Law and international treaties; why alleged genocide and war crimes may disqualify a state, particularly one established in part through the United Nations; and the United Nations’ inability to intervene effectively.\n\nThe letter summarises the Appeal’s requests that the United Nations suspend Israel’s full membership and limit it to observer status; compel Israel to withdraw from occupied territories, including in accordance with UN Security Council Resolution 242, the International Court of Justice ruling of 19 July 2024 and UN General Assembly Resolution 194; act to ensure Israel respects the Rule of Law; reform the United Nations to protect its agencies and human rights, and enable the General Assembly to act promptly and collectively in cases of genocide and war crimes, if necessary circumventing the Security Council; and systematically involve women in meaningful decision-making.\n\nThe synopsis also describes the Appeal’s broader reflection on violence, abuse of power, freedom of expression, the international legal order, leadership and gender in conflicts. It advocates a peaceful society founded on mutual respect and dignity, human rights and the Rule of Law. Finally, it proposes that the United Nations mobilise the international community to encourage Israel to reform, including through measures involving trade, cultural exchange and international travel in response to alleged genocide, war crimes, human-rights violations and restrictions on civic freedoms.`
+    answerLayout: 'synopsis',
   },
 ];
 
@@ -150,7 +151,35 @@ function FAQGroup({ items, startIndex }: { items: FAQItem[]; startIndex: number 
             {expandedIndex === index ? '▼ ' : '▶ '} {item.question}
           </div>
           {expandedIndex === index && (
-            <div className="faq-answer">{item.answer}</div>
+            <div className="faq-answer">
+              {item.answerLayout === 'synopsis' ? (
+                <>
+                  <p>A comprehensive overview of the Appeal has been given in the cover letter to the Secretary-General of the United Nations (dated 28 August 2026). This letter, which is not published on this website, contains the following synopsis of the Appeal.</p>
+                  <blockquote>
+                    <p>“The core of the […] document is the assertion that Israel is responsible for acts of genocide, war crimes, ethnic cleansing and systematic violations of international law, and that the United Nations bears shared responsibility, having endorsed the State of Israel in 1949 and having failed in its corrective actions.</p>
+                    <p className="faq-answer-label">The text describes:</p>
+                    <ul>
+                      <li>the displacement of Palestinians since 1948;</li>
+                      <li>the wars and occupation of Gaza, East Jerusalem, the West Bank and parts of Lebanon and Syria;</li>
+                      <li>the humanitarian consequences of the conflict since the Hamas attack on October 7, 2023;</li>
+                      <li>Israel’s failure to respect the Rule of Law and international treaties;</li>
+                      <li>why acts of genocide and war crimes disqualify a state in several ways and particularly so when such a state has been initiated in part by the United Nations – an organisation which has its goals set to do precisely the opposite;</li>
+                      <li>the United Nations’ incapacity to intervene effectively.</li>
+                    </ul>
+                    <p className="faq-answer-label">On this basis, the United Nations is requested:</p>
+                    <ul>
+                      <li>to suspend the full membership of the State of Israel at the UN and in all UN agencies, limiting it to observer status;</li>
+                      <li>to compel Israel to withdraw from the occupied territories in accordance, among others, with UN Security Council Resolution 242, the ruling of the International Court of Justice of 19 July 2024 and UN General Assembly Resolution 194;</li>
+                      <li>to act in such a manner that the State of Israel respects the Rule of Law;</li>
+                      <li>to reinvent the United Nations itself in such a manner that its agencies are protected, that Human Rights are defended, and that the General Assembly can act promptly and collectively in the case of genocide and war crimes, if necessary circumventing the Security Council;</li>
+                      <li>to systematically involve women in a meaningful way in the decision-making processes and agencies.</li>
+                    </ul>
+                    <p>In addition, our Appeal offers a broader moral and political reflection on violence, the abuse of power, freedom of expression, the international legal order, and the role of leadership and gender in conflicts. Ultimately, the undersigned advocate for a peaceful society founded on mutual respect and dignity, human rights, and the Rule of Law.</p>
+                    <p>It is finally suggested that the UN activates the international community to become a corrective force for Israel to reform itself by isolating Israel and its complicit allies through cessation of trade with parties that have ties with the Israeli government, by applying selectivity in cultural exchange and international travel in view of acts of genocide, crimes of war, violations of human rights and infringement of civic freedoms.”</p>
+                  </blockquote>
+                </>
+              ) : item.answer}
+            </div>
           )}
         </div>
       ))}

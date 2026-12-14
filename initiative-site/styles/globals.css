@@ -29,6 +29,31 @@ header { position: sticky; top: 0; z-index: 100; background: rgba(3, 29, 53, 0.9
 nav { display: flex; align-items: center; justify-content: space-between; gap: 26px; max-width: 1080px; min-height: 82px; margin: 0 auto; padding: 14px 24px; }
 nav a { color: var(--paper); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; }
 nav a:not(.brand):hover { color: var(--olive); }
+.nav-item { position: relative; }
+.nav-dropdown { display: flex; align-items: center; }
+.nav-dropdown-trigger {
+  position: relative;
+  border: 0;
+  background: transparent;
+  padding: 0;
+  color: var(--paper);
+  font: inherit;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.nav-dropdown-trigger:hover,
+.nav-dropdown-trigger:focus,
+.nav-dropdown-trigger:focus-visible {
+  background: transparent;
+  color: var(--paper);
+}
+.nav-dropdown-menu { position: absolute; top: calc(100% + 12px); left: 0; display: none; min-width: 220px; padding: 10px 0; background: rgba(13, 45, 77, 0.98); border: 1px solid rgba(167, 191, 76, 0.35); box-shadow: 0 18px 28px rgba(3, 29, 53, 0.16); }
+.nav-dropdown-menu.is-open { display: block; }
+.nav-dropdown-menu a { display: block; padding: 10px 16px; color: var(--paper); font-size: 0.68rem; letter-spacing: 0.08em; }
+.nav-dropdown-menu a:hover { background: rgba(167, 191, 76, 0.12); color: var(--olive); }
 .nav-socials { display: flex; align-items: center; gap: 14px; margin-left: auto; }
 .nav-social { opacity: 0.96; }
 .brand { display: flex; align-items: center; gap: 10px; margin-right: auto; font-size: 0.78rem; line-height: 1.05; letter-spacing: 0.04em; }
@@ -40,9 +65,13 @@ nav a:not(.brand):hover { color: var(--olive); }
 .hero h1 { max-width: 850px; font-size: clamp(2.9rem, 7vw, 6.4rem); }
 .hero-lead { max-width: 720px; color: var(--paper); font-size: clamp(1.2rem, 2.4vw, 2rem); font-weight: 600; line-height: 1.35; }
 .hero-lead strong { color: var(--olive); }
+.hero-demands-block { position: relative; z-index: 1; max-width: 900px; margin: 30px 0 28px; }
+.hero-demands-title { margin: 0 0 16px; color: var(--olive); font-size: 1.05rem; font-weight: 800; line-height: 1.35; }
+.hero-demands { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 30px; padding-left: 24px; color: #dce3e8; font-size: 0.88rem; line-height: 1.5; }
+.hero-demands li { padding-left: 4px; }
 .hero-copy { max-width: 610px; color: #dce3e8; font-size: 1.05rem; }
 .hero-link { display: inline-flex; gap: 14px; align-items: center; margin-top: 18px; padding: 13px 20px; background: var(--olive); color: var(--navy-deep); font-size: 0.78rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; }
-.hero-link:hover, button:hover { background: #c0d664; }
+.hero-link:hover, button:hover:not(.nav-dropdown-trigger) { background: #c0d664; }
 #about, #document, #contact { background: var(--paper); }
 .section-content { max-width: 880px; color: #344b5d; font-size: 1.04rem; }
 .section-content p { max-width: 850px; }
@@ -74,6 +103,12 @@ nav a:not(.brand):hover { color: var(--olive); }
 .faq-question { padding: 19px 22px; color: var(--navy); cursor: pointer; font-size: 0.95rem; font-weight: 800; line-height: 1.45; }
 .faq-question:hover { color: var(--olive-dark); }
 .faq-answer { padding: 0 22px 22px; color: #415466; font-size: 0.96rem; }
+.faq-answer p { margin: 0 0 14px; }
+.faq-answer blockquote { margin: 18px 0; padding: 2px 0 2px 22px; border-left: 3px solid #d5d9cf; }
+.faq-answer blockquote p { margin-bottom: 14px; }
+.faq-answer-label { margin: 16px 0 8px; font-weight: 800; color: var(--navy); }
+.faq-answer ul { margin: 0 0 16px 18px; padding-left: 18px; }
+.faq-answer li { margin-bottom: 7px; line-height: 1.55; }
 .contact-info { padding: 28px; background: var(--navy); color: var(--paper); }
 .contact-info p { font-size: 1.05rem; }
 .email-link { color: var(--olive); font-weight: 800; }
@@ -83,6 +118,22 @@ nav a:not(.brand):hover { color: var(--olive); }
 .petition-counter span { font-size: clamp(2rem, 4vw, 3rem); font-weight: 900; line-height: 1; color: var(--olive); }
 .petition-counter small { margin-top: 8px; text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.72rem; font-weight: 700; }
 .petition-layout { max-width: 880px; }
+.petition-note { margin-top: 24px; color: var(--ink); line-height: 1.65; }
+.petition-note p + p { margin-top: 16px; }
+.petition-note h3 { margin: 20px 0 8px; color: var(--navy); font-size: 1rem; }
+.privacy-dialog-backdrop { position: fixed; z-index: 1000; inset: 0; display: grid; place-items: center; padding: 20px; background: rgb(12 22 30 / 72%); }
+.privacy-dialog { display: flex; flex-direction: column; width: min(100%, 680px); max-height: min(88vh, 760px); padding: 28px; background: #fff; color: var(--ink); box-shadow: 0 18px 60px rgb(0 0 0 / 28%); }
+.privacy-dialog h2 { margin: 0; color: var(--navy); font-size: 1.5rem; }
+.privacy-dialog-instructions { margin: 8px 0 16px; color: #53616a; }
+.privacy-notice-content { overflow-y: auto; min-height: 220px; max-height: 52vh; padding: 18px; border: 1px solid #c7cec9; line-height: 1.65; overscroll-behavior: contain; }
+.privacy-notice-content:focus { outline: 2px solid var(--olive); outline-offset: 2px; }
+.privacy-notice-content h3 { margin: 0 0 8px; color: var(--navy); font-size: 1rem; }
+.privacy-notice-content h3:not(:first-child) { margin-top: 20px; }
+.privacy-notice-content p + p { margin-top: 14px; }
+.privacy-notice-content a { color: var(--navy); text-decoration: underline; }
+.privacy-dialog-actions { display: flex; justify-content: flex-end; gap: 12px; padding-top: 18px; }
+.privacy-dialog-actions .privacy-cancel { background: #e4e9e5; color: var(--navy); }
+.privacy-dialog-actions button:disabled { background: #c6cdc2; cursor: not-allowed; }
 .contact-form { display: flex; flex-direction: column; gap: 20px; max-width: 880px; margin: 34px 0 0; }
 .petition-form { margin-top: 0; }
 .form-group { display: flex; flex-direction: column; }
@@ -109,9 +160,13 @@ footer a { color: var(--olive) !important; }
   section { padding: 78px 22px; }
   nav { flex-wrap: wrap; gap: 16px; }
   .brand { width: 100%; }
+  .nav-dropdown-menu { position: static; display: block; margin-top: 8px; border: 0; background: transparent; box-shadow: none; }
   nav a:not(.brand) { font-size: 0.66rem; }
   .hero { min-height: 650px; padding-top: 78px; }
   .hero-logo { margin-bottom: 36px; }
+  .hero-demands { grid-template-columns: 1fr; gap: 10px; }
   .document-container { padding: 16px; }
   .demands-list li { grid-template-columns: 42px 1fr; gap: 10px; }
+  .privacy-dialog { padding: 20px; }
+  .privacy-notice-content { min-height: 180px; max-height: 48vh; }
 }
