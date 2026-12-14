@@ -61,7 +61,7 @@ const languageDocuments = [
   },
   {
     language: 'Latvian',
-    file: '/documents/Latvian%20-%20Aicina%CC%84jums%20ANO.pdf',
+    file: '/documents/Latvian%20-%20Appeal%20to%20UN%20by%20ordinary%20people.pdf',
     available: true,
     primary: false,
   },
