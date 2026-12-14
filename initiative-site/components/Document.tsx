@@ -59,6 +59,12 @@ const languageDocuments = [
     available: true,
     primary: false,
   },
+  {
+    language: 'Latvian',
+    file: '/documents/Latvian%20-%20Aicina%CC%84jums%20ANO.pdf',
+    available: true,
+    primary: false,
+  },
 ];
 
 export default function Document() {
