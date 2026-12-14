@@ -37,8 +37,8 @@ const languageDocuments = [
   },
   {
     language: 'Dutch',
-    file: null,
-    available: false,
+    file: '/documents/Dutch%20-%202026%2011%2012%20Appeal%20-%20NL%20%28Final%29.pdf',
+    available: true,
     primary: false,
   },
   {
@@ -65,6 +65,23 @@ export default function Document() {
       <h2>Appeal to the United Nations<br /><span>by ordinary people</span></h2>
 
       <div className="document-container">
+        <div className="document-featured document-abstract">
+          <div className="document-meta">
+            <span className="document-tag">English</span>
+            <span className="document-date">The Hague, 15 September 2026</span>
+          </div>
+          <h3>Extended abstract</h3>
+          <p>Read the extended abstract online or download the PDF to view it offline.</p>
+          <div className="document-actions">
+            <a href="/documents/English%20-%20Extended%20Abstract.pdf" target="_blank" rel="noreferrer" className="document-button primary">
+              Read online
+            </a>
+            <a href="/documents/English%20-%20Extended%20Abstract.pdf" download className="document-button secondary">
+              Download PDF
+            </a>
+          </div>
+        </div>
+
         <div className="document-featured">
           <div className="document-meta">
             <span className="document-tag">{primaryDocument.language}</span>
