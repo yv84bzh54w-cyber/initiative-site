@@ -53,6 +53,12 @@ const languageDocuments = [
     available: false,
     primary: false,
   },
+  {
+    language: 'Russian',
+    file: '/documents/Russian%20-%20Appeal%20to%20the%20UN%20RU.pdf',
+    available: true,
+    primary: false,
+  },
 ];
 
 export default function Document() {
