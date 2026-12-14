@@ -5,7 +5,7 @@ import { useState } from 'react';
 interface FAQItem {
   question: string;
   answer?: string;
-  answerLayout?: 'synopsis';
+  answerLayout?: 'synopsis' | 'security';
 }
 
 const appealFaqs: FAQItem[] = [
@@ -133,7 +133,7 @@ const principlesFaqs: FAQItem[] = [
   },
   {
     question: 'Isn’t people’s security best guaranteed by a strong arm: a combination of strong and visible security services, police forces and armed forces, or elements of these institutions?',
-    answer: 'Calls for greater security often go hand in hand with attempts to frustrate, weaken or circumvent the Rule of Law. We advocate an open society in which security institutions operate within and abide by the Rule of Law. This serves ordinary citizens’ interests: by acting within the law, these institutions protect both people’s security and their freedoms in a rules-based society. The principles that constitute the Rule of Law are essential foundations of an open society. Pressures in the Middle East and elsewhere to strengthen state coercive power at the expense of the Rule of Law ultimately serve state actors or political parties that regard an open society, and the exchange of different ideas inherent in it, as an obstacle. Where the Rule of Law prevails, people are more likely to reach for a pen than for a weapon.'
+    answerLayout: 'security',
   },
 ];
 
@@ -168,15 +168,22 @@ function FAQGroup({ items, startIndex }: { items: FAQItem[]; startIndex: number 
                     </ul>
                     <p className="faq-answer-label">On this basis, the United Nations is requested:</p>
                     <ul>
-                      <li>to suspend the full membership of the State of Israel at the UN and in all UN agencies, limiting it to observer status;</li>
+                      <li>to suspend the full membership of the State of Israel at the UN and in all UN agencies, limiting it to observer status<sup className="faq-footnote-marker">1</sup>; </li>
                       <li>to compel Israel to withdraw from the occupied territories in accordance, among others, with UN Security Council Resolution 242, the ruling of the International Court of Justice of 19 July 2024 and UN General Assembly Resolution 194;</li>
                       <li>to act in such a manner that the State of Israel respects the Rule of Law;</li>
                       <li>to reinvent the United Nations itself in such a manner that its agencies are protected, that Human Rights are defended, and that the General Assembly can act promptly and collectively in the case of genocide and war crimes, if necessary circumventing the Security Council;</li>
                       <li>to systematically involve women in a meaningful way in the decision-making processes and agencies.</li>
                     </ul>
+                    <p className="faq-footnote"><sup>1</sup> It is proactively understood that the observer-status, as requested under 1, may shift back to full-member status depending on the moment when the State of Israel meets the standard of the Rule of Law, including adherence to international law. The charter mentions suspension (art. 5) and expulsion (art. 6). We believe that the UN should nonetheless act as requested in the light of extreme violations of the Rule of Law and reduce the position of the State of Israel to observer status.</p>
                     <p>In addition, our Appeal offers a broader moral and political reflection on violence, the abuse of power, freedom of expression, the international legal order, and the role of leadership and gender in conflicts. Ultimately, the undersigned advocate for a peaceful society founded on mutual respect and dignity, human rights, and the Rule of Law.</p>
                     <p>It is finally suggested that the UN activates the international community to become a corrective force for Israel to reform itself by isolating Israel and its complicit allies through cessation of trade with parties that have ties with the Israeli government, by applying selectivity in cultural exchange and international travel in view of acts of genocide, crimes of war, violations of human rights and infringement of civic freedoms.”</p>
                   </blockquote>
+                </>
+              ) : item.answerLayout === 'security' ? (
+                <>
+                  <p>Calls for greater security often go hand in hand with attempts to justify frustrating, weakening or circumventing the Rule of Law. We advocate an open society in which the strong arm operates within and abides by the Rule of Law. This serves the interests of ordinary citizens. By acting within the law, these institutions protect both people’s security and the freedoms they enjoy in a rules-based society.</p>
+                  <p>The principles that constitute the Rule of Law are therefore also essential foundations of an open society. Current pressures in the Middle East and elsewhere to strengthen the coercive power of the state at the expense of the Rule of Law ultimately serve the agendas of state actors or political parties that regard an open society—and the exchange of different ideas inherent in it—as an obstacle.</p>
+                  <p>Where the Rule of Law prevails, people are more likely to reach for a pen than for a weapon.</p>
                 </>
               ) : item.answer}
             </div>
